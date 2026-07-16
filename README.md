@@ -1,110 +1,235 @@
-# QuizVerse - Modern Interactive Quiz Player
+# QuizVerse - Project Documentation
 
-QuizVerse is a responsive, highly animated, and fully featured React application built with **Vite, Tailwind CSS, React Router, Firebase Firestore, and Framer Motion**. 
+## Overview
 
----
+QuizPlayer is a quiz application built using React and Vite. The goal of this project was to create a fast, responsive, and interactive quiz platform where users can play quizzes, view their results, and save their scores to a Firebase leaderboard.
 
-## 🌟 Key Features
-
-1. **Interactive Quiz Listing Dashboard**
-   - Fetches quizzes dynamically from a structured `/quiz.json` file.
-   - Category filter pills (e.g. Programming, Sports, Science) with smooth filter reflow animations.
-   - Text search filter matching quiz titles and descriptions.
-   - Difficulty tier filter (Easy, Medium, Hard) represented by color-coded badges.
-   - Dark & Light Mode theme toggles with smooth layout background color transitions.
-   - Persistent Sound volume controllers.
-
-2. **Smart Setup & Pre-game Controls**
-   - Toggle **Shuffle Questions** to randomize the question layout order for unique quiz iterations.
-   - Toggle **Shuffle Options** to randomize multiple choice configurations, preventing repetitive option structures.
-
-3. **Gamified Quiz Player Interface**
-   - Progressive header tracking current question counts and scoring statuses.
-   - Circular countdown warning timer showing remaining time, turning red and pulsing under 5 seconds.
-   - **Keyboard Navigation Support**: Press keys `1`, `2`, `3`, `4` or `A`, `B`, `C`, `D` to choose an option, and `Enter`/`Space` to advance.
-   - **Locks & Reveals**: Prevents option modifications once clicked. Highlights the correct option in green, incorrect selection in red, and expands a descriptive explanation panel explaining *why* the answer is correct.
-   - **Failsafe Timer Transition**: Auto-navigates to the next question when time hits zero.
-   - **Synthesized Audio Effects**: Custom synthesized chimes, clicks, buzzing, and victory arpeggios using the native **Web Audio API** (zero-dependency, no assets to load).
-
-4. **Visual Result Cards & Standings**
-   - Accuracy progress circle with correct/incorrect summary cards.
-   - Confetti particle explosion celebrations on scoring 80% or above.
-   - **Firebase Leaderboard Collection**: Forms asking for player names and inserting records (`name`, `quizId`, `quizTitle`, `score`, `percentage`, `completedAt`) into a Firestore collection.
-   - **Top 10 Highscores**: Dynamic leaderboard displaying ranks, names, scoring values, and submission dates. Sorting and ranking are resolved client-side to operate out-of-the-box without requiring complex Firebase composite indexes.
+While developing this project, I focused on creating a smooth user experience with clean UI, animations, keyboard accessibility, and responsive layouts.
 
 ---
 
-## 🛠️ Technology Stack
+# Tech Stack
 
-- **Framework**: React 19 (Vite)
-- **Styling**: Tailwind CSS v4 (using `@tailwindcss/vite` first-class compiler)
-- **Routing**: React Router (v7)
-- **Animations**: Framer Motion 12
-- **Database**: Firebase Firestore
-- **Visual Effects**: Canvas Confetti
-- **Icons**: Lucide React
-- **Audio**: HTML5 Web Audio API
-
----
-
-## 📥 Getting Started & Installation
-
-### Prerequisites
-- Node.js (v18 or higher recommended)
-- npm or yarn
-
-### Setup Steps
-1. Navigate to the project directory:
-   ```bash
-   cd quiz-player
-   ```
-
-2. Install the dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Run the development server locally:
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:5173` in your browser.
-
-4. To build the production distribution bundle:
-   ```bash
-   npm run build
-   ```
+- React 19
+- Vite
+- Tailwind CSS
+- React Router DOM
+- Firebase Firestore
+- Framer Motion
+- Lucide React
+- Canvas Confetti
+- Web Audio API
 
 ---
 
-## 🔥 Firebase Leaderboard Schema
-The leaderboard widget connects to the `leaderboard` Firestore collection. The documents saved follow this structure:
+# Project Structure
+
+```
+quiz-player/
+│
+├── public/
+│   └── quiz.json
+│
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   └── QuizCard.jsx
+│   ├── context/
+│   │   └── ThemeContext.jsx
+│   ├── firebase/
+│   │   └── firebase.js
+│   ├── hooks/
+│   │   └── useSound.js
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── Quiz.jsx
+│   │   └── Result.jsx
+│   ├── utils/
+│   │   └── shuffle.js
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+│
+├── package.json
+├── vite.config.js
+└── PROJECT.md
+```
+
+---
+
+# Features
+
+## Home Page
+
+- Displays all available quizzes
+- Search quizzes by title
+- Category filter
+- Difficulty badges
+- Dark and Light mode
+- Sound on/off option
+
+---
+
+## Quiz Configuration
+
+Before starting the quiz, users can:
+
+- Shuffle questions
+- Shuffle answer options
+
+This makes the quiz different every time.
+
+---
+
+## Quiz Player
+
+Features included:
+
+- Progress bar
+- Timer for every question
+- Auto next question when time ends
+- Correct and incorrect answer highlighting
+- Explanation after answering
+- Keyboard shortcuts
+- Responsive layout
+- Smooth animations
+
+---
+
+## Result Page
+
+After completing the quiz:
+
+- Final score
+- Accuracy percentage
+- Correct and wrong answers
+- Animated progress circle
+- Confetti celebration
+- Firebase leaderboard
+- Top 10 rankings
+
+---
+
+# Firebase
+
+Quiz results are stored in Cloud Firestore.
+
+Collection Name
+
+```
+leaderboard
+```
+
+Document Example
+
 ```json
 {
-  "name": "Alex Mercer",
-  "quizId": "quiz_2",
-  "quizTitle": "React.js Basics",
+  "name": "Prem",
+  "quizId": "quiz_1",
+  "quizTitle": "General Knowledge",
   "score": 80,
   "percentage": 80,
-  "completedAt": "Timestamp (Firestore Field)"
+  "completedAt": "Timestamp"
 }
 ```
 
 ---
 
-## 🤖 AI Usage & Reflection
+# Sound Effects
 
-As part of the project evaluation criteria, here is a short breakdown of how AI assisted in the development process:
+Instead of using audio files, I created sound effects using the browser's Web Audio API.
 
-### AI Tools Used
-- **Gemini 3.5 Flash** (via Antigravity Coding Agent)
+Different sounds are played for:
 
-### Where AI Helped
-- **Tailwind CSS v4 Configuration**: Guided the setup of the `@tailwindcss/vite` plugin inside the Vite configuration, which compiles classes directly without requiring manual `tailwind.config.js` files.
-- **Micro-Animations with Framer Motion**: Crafted custom transitions for card entry grids, layout changes, and linear timer status tracking.
-- **Client-Side Firebase Standings Sort**: Provided the architectural pattern of querying Firestore for matches by `quizId` and sorting score/dates on the client side. This prevents the application from failing or throwing `index required` errors if Firestore composite indexes are missing.
+- Correct answer
+- Wrong answer
+- Timer warning
+- Quiz completion
 
-### What Was Handled Manually (Developer Customizations)
-- **Web Audio API Synth Hook**: Designed the synthesizer code that creates raw oscillators, gain nodes, and pitch/frequency ramps inside the `useSound` hook. This replaces heavy external sound files and handles browsers' audio suspension states seamlessly.
-- **Keyboard Navigation Mapping**: Implemented event listeners that handle numerical (`1`-`4`) and alphabetical (`a`-`d`) key presses to make choice selection accessible.
-- **Shuffle state architecture**: Wrote the logic that shuffles options once at quiz start and stores them alongside the questions, preventing layout redraws from scrambling option positions mid-game.
+This reduces loading time because no external audio files are required.
+
+---
+
+# Keyboard Shortcuts
+
+| Key | Action |
+|------|--------|
+| 1 / A | Select first option |
+| 2 / B | Select second option |
+| 3 / C | Select third option |
+| 4 / D | Select fourth option |
+| Enter / Space | Next Question |
+
+---
+
+# Responsive Design
+
+The application works on:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile devices
+
+Tailwind CSS was used to create responsive layouts.
+
+---
+
+# Learning During Development
+
+While building this project, I referred to several official resources and AI tools whenever needed.
+
+### Documentation
+
+- React Official Documentation
+- Tailwind CSS Official Documentation
+- Firebase Documentation
+- Framer Motion Documentation
+- Vite Documentation
+
+These helped me understand best practices, component structure, routing, styling, animations, and Firebase integration.
+
+---
+
+# AI Assistance
+
+I also used AI tools during development for learning and improving the project.
+
+They were mainly used for:
+
+- Understanding new React concepts
+- Finding solutions for bugs
+- Debugging JavaScript errors
+- Learning Firebase integration
+- Improving animations
+- Writing cleaner code
+- Creating better UI effects
+- Getting explanations for difficult topics
+
+AI tools used:
+
+- ChatGPT
+- Antigravity
+
+The final implementation, testing, integration, and customization were completed by me.
+
+---
+
+# Future Improvements
+
+Some features I would like to add later:
+
+- User Authentication
+- Admin Dashboard
+- Difficulty Levels
+- Timer Settings
+- Quiz Categories from Database
+- User Profiles
+- Certificates
+- Analytics Dashboard
+
+---
+
+# Conclusion
+
+QuizVerse helped me improve my React, Firebase, Tailwind CSS, and JavaScript skills. It also gave me hands-on experience with routing, state management, responsive design, animations, Firestore, and building a complete frontend application from scratch.
