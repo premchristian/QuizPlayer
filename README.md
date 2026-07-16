@@ -1,4 +1,4 @@
-# QuizVerse - Project Documentation
+# QuizPlayer - Project Documentation
 
 ## Overview
 
